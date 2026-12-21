@@ -1,0 +1,1413 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff9500">
+<title>Rai Store - App Center</title>
+
+<style>
+  
+/* ===== FUTURISTIC CLICK ANIMATION ===== */
+
+.app-card {
+    cursor: pointer;
+    transform: translateY(0) scale(1);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Efek ketika kartu diklik */
+.app-card:active {
+    transform: scale(0.96);
+    box-shadow:
+        0 0 20px rgba(255, 170, 0, 0.5),
+        0 0 40px rgba(255, 100, 0, 0.2);
+}
+
+/* Animasi logo */
+.app-card .app-icon {
+    transition: transform 0.5s ease;
+}
+
+.app-card:active .app-icon {
+    transform: rotate(360deg) scale(1.15);
+}
+
+/* Cahaya futuristik */
+.app-card:active {
+    border-color: #ffae00;
+    box-shadow:
+        0 0 15px rgba(255, 174, 0, 0.7),
+        0 0 35px rgba(255, 100, 0, 0.35);
+}
+
+/* Aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+    .app-card,
+    .app-card .app-icon {
+        transition: none;
+    }
+}
+
+  /* =====================================
+   TOMBOL WA SUPPORT
+===================================== */
+
+.wa-float {
+  position: fixed;
+  bottom: 78px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  z-index: 60;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(37, 211, 102, 0.55);
+  animation: waPulse 2s ease-in-out infinite;
+  transition: 0.3s;
+}
+
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 28px rgba(37, 211, 102, 0.8);
+}
+
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(37, 211, 102, 0.6);
+  animation: waRing 2s ease-out infinite;
+}
+
+@keyframes waPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes waRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* Tombol WA di footer */
+.wa-footer-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #25d366, #1da851);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 0 14px rgba(37, 211, 102, 0.4);
+  transition: 0.3s;
+}
+
+.wa-footer-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(37, 211, 102, 0.7);
+}
+
+/* =====================================
+   1. PENGATURAN DASAR WEBSITE
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* Background jingga dan kuning */
+  background:
+    radial-gradient(circle at 10% 10%, #ffb300 0%, transparent 35%),
+    radial-gradient(circle at 90% 80%, #ff6b00 0%, transparent 40%),
+    linear-gradient(135deg, #17100a, #38200b, #1c1209);
+
+  background-attachment: fixed;
+}
+
+/* Cahaya bergerak di background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: #ffae00;
+  filter: blur(130px);
+  opacity: 0.2;
+  top: 20%;
+  left: -100px;
+  animation: lightMove 7s infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes lightMove {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(250px, 150px);
+  }
+}
+
+/* =====================================
+   2. LOADING SCREEN RAI-APP
+===================================== */
+
+
+/* =====================================
+   FUTURISTIC RAI-STORE LOADING
+===================================== */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at center,
+      #482400 0%,
+      #201204 50%,
+      #100b06 100%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  z-index: 9999;
+  overflow: hidden;
+
+  transition: opacity 0.8s ease,
+              visibility 0.8s ease;
+}
+
+/* Cahaya background loading */
+
+#loader::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+
+  background: #ff9500;
+  filter: blur(110px);
+  opacity: 0.25;
+
+  animation: loaderLight 3s infinite alternate;
+}
+
+@keyframes loaderLight {
+  from {
+    transform: scale(0.7);
+  }
+
+  to {
+    transform: scale(1.4);
+  }
+}
+
+/* LOGO RAI-STORE */
+
+.loader-brand {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 45px;
+}
+
+.brand-text {
+  font-size: clamp(32px, 9vw, 48px);
+  font-weight: 900;
+  letter-spacing: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #ff5e00,
+    #fff000,
+    #ffffff,
+    #ff8c00,
+    #ff5e00
+  );
+
+  background-size: 500%;
+
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  filter: drop-shadow(0 0 12px #ff9500);
+
+  /* Gerakan mantul atas bawah */
+  animation:
+    brandBounce 0.3s ease-in-out infinite alternate,
+    brandColor 3s linear infinite;
+}
+
+/* Gerakan mantul */
+
+@keyframes brandBounce {
+  0% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+/* Warna LED berjalan */
+
+@keyframes brandColor {
+  to {
+    background-position: 300%;
+  }
+}
+
+/* Garis cahaya di bawah logo */
+
+.brand-line {
+  width: 100%;
+  height: 3px;
+  margin-top: 12px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff8c00,
+    #fff000,
+    transparent
+  );
+
+  box-shadow: 0 0 15px #ffae00;
+
+  animation: lineGlow 1.5s infinite alternate;
+}
+
+@keyframes lineGlow {
+  from {
+    opacity: 0.3;
+    transform: scaleX(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* =====================================
+   ENERGY LOADER
+===================================== */
+
+.energy-loader {
+  width: 85px;
+  height: 85px;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.energy-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 3px solid transparent;
+  border-top-color: #ffb000;
+  border-right-color: #ff6500;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px rgba(255,150,0,0.4);
+
+  animation: energySpin 1s linear infinite;
+}
+
+.ring-two {
+  inset: 10px;
+
+  border-top-color: #fff000;
+  border-right-color: #ff4500;
+
+  animation: energySpin 1.5s linear infinite reverse;
+}
+
+@keyframes energySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Inti energi */
+
+.energy-core {
+  font-size: 27px;
+  color: #ffdf00;
+
+  text-shadow:
+    0 0 10px #ff9500,
+    0 0 25px #ffae00;
+
+  animation: corePulse 0.7s infinite alternate;
+}
+
+@keyframes corePulse {
+  from {
+    transform: scale(0.8);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+/* =====================================
+   TEKS LOADING
+===================================== */
+
+.loader-text {
+  color: #ffce83;
+
+  font-size: 11px;
+  letter-spacing: 3px;
+
+  margin-top: 30px;
+
+  animation: textBlink 1s infinite alternate;
+}
+
+@keyframes textBlink {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.progress-container {
+  width: 180px;
+  height: 5px;
+
+  background: rgba(255,255,255,0.1);
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  margin-top: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 40%;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #ff6500,
+    #ffe600
+  );
+
+  box-shadow: 0 0 12px #ffae00;
+
+  animation: progressMove 1.5s ease-in-out infinite;
+}
+
+@keyframes progressMove {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.loader-percent {
+  color: #a88a60;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+
+  margin-top: 12px;
+}
+
+
+/* =====================================
+   3. HEADER WEBSITE
+===================================== */
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(30, 17, 5, 0.75);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 190, 50, 0.2);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  color: #ffc400;
+  text-shadow: 0 0 10px #ff8c00;
+}
+
+.header-label {
+  font-size: 10px;
+  padding: 8px 12px;
+  border: 1px solid #ffae00;
+  border-radius: 20px;
+  color: #ffd36b;
+}
+
+/* =====================================
+   4. HERO / JUDUL UTAMA
+===================================== */
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 35px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 9vw, 65px);
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  /* LED warna-warni */
+  background: linear-gradient(
+    90deg,
+    #ff4500,
+    #ffeb00,
+    #00eaff,
+    #ff00c8,
+    #ff4500
+  );
+
+  background-size: 300%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  animation: rainbow 5s linear infinite,
+             titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes rainbow {
+  to { background-position: 300%; }
+}
+
+@keyframes titleGlow {
+  from {
+    filter: drop-shadow(0 0 5px #ffae00);
+  }
+  to {
+    filter: drop-shadow(0 0 18px #ffae00);
+  }
+}
+
+.hero p {
+  color: #ffce83;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.typing {
+  color: #ffe100;
+  font-weight: bold;
+  margin-top: 18px;
+  font-size: 15px;
+  min-height: 22px;
+}
+
+.cursor {
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* =====================================
+   5. SEARCH BAR
+===================================== */
+
+.search-box {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 190, 0, 0.5);
+  outline: none;
+
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 14px;
+
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #ffca00;
+  box-shadow: 0 0 18px rgba(255,170,0,0.4);
+}
+
+.search-box input::placeholder {
+  color: #c7a77b;
+}
+
+/* =====================================
+   6. KATEGORI APLIKASI
+===================================== */
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px 15px 25px;
+}
+
+.cat-btn {
+  border: 1px solid rgba(255,190,0,0.4);
+  background: rgba(255,255,255,0.07);
+  color: #ffe0a0;
+  padding: 10px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cat-btn.active,
+.cat-btn:hover {
+  background: linear-gradient(90deg,#ff8c00,#ffca00);
+  color: #271300;
+  box-shadow: 0 0 15px rgba(255,170,0,0.5);
+}
+
+/* =====================================
+   7. DAFTAR APLIKASI
+===================================== */
+
+.section-title {
+  text-align: center;
+  margin: 20px 0 25px;
+  font-size: 20px;
+  color: #ffcf63;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 0 18px 50px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.app-card {
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,190,40,0.25);
+  border-radius: 20px;
+
+  padding: 20px 12px;
+  text-align: center;
+
+  backdrop-filter: blur(15px);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border 0.3s ease;
+
+  animation: cardEnter 0.7s both;
+}
+
+/* Cahaya dekorasi di kartu */
+.app-card::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: #ffae00;
+  filter: blur(65px);
+  opacity: 0.15;
+  top: -50px;
+  right: -40px;
+  pointer-events: none;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Efek goyang ketika disentuh */
+.app-card:active {
+  transform: scale(0.94) rotate(-2deg);
+  box-shadow: 0 0 25px rgba(255,180,0,0.5);
+  border-color: #ffcf00;
+}
+
+/* Ikon aplikasi */
+.app-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 13px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 35px;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,180,0,0.25),
+    rgba(255,100,0,0.15)
+  );
+
+  border: 1px solid rgba(255,200,0,0.3);
+
+  transition: 0.4s;
+}
+
+.app-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.app-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+.app-card h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.app-card p {
+  font-size: 11px;
+  color: #d2b38b;
+  min-height: 27px;
+  line-height: 1.4;
+}
+
+.app-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+
+  border-radius: 10px;
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: bold;
+  color: #251300;
+
+  background: linear-gradient(
+    90deg,
+    #ff8c00,
+    #ffe000
+  );
+
+  box-shadow: 0 0 10px rgba(255,170,0,0.25);
+  transition: 0.3s;
+}
+
+.app-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 0 20px #ffae00;
+}
+
+.app-btn:hover {
+  box-shadow: 0 0 20px #ffbd00;
+  letter-spacing: 1px;
+}
+
+/* Pesan jika aplikasi tidak ditemukan */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 10px;
+  color: #ffce83;
+}
+
+/* =====================================
+   8. FOOTER
+===================================== */
+
+footer {
+  border-top: 1px solid rgba(255,190,0,0.2);
+  text-align: center;
+  padding: 25px 15px;
+  color: #c5a77f;
+  font-size: 11px;
+  background: rgba(0,0,0,0.2);
+}
+
+footer span {
+  color: #ffc400;
+}
+
+/* =====================================
+   9. TOMBOL KEMBALI KE ATAS
+===================================== */
+
+.top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  width: 43px;
+  height: 43px;
+
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ff7800,#ffdf00);
+  color: #291500;
+  font-size: 22px;
+  font-weight: bold;
+
+  box-shadow: 0 0 15px rgba(255,170,0,0.5);
+  cursor: pointer;
+  z-index: 50;
+}
+
+/* =====================================
+   10. RESPONSIVE UNTUK HP
+===================================== */
+
+@media (min-width: 650px) {
+  .app-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 350px) {
+  .app-container {
+    gap: 9px;
+    padding: 0 10px 40px;
+  }
+
+  .app-card {
+    padding: 15px 7px;
+  }
+
+  .app-card h3 {
+    font-size: 12px;
+  }
+}
+
+/* Mengurangi animasi bagi pengguna yang memilih
+   pengaturan perangkat minim animasi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+  <!-- TOMBOL WA FLOAT -->
+<a
+  href="https://wa.me/6283183999130?text=Halo%20RAI GANTENG%2C%20gw%20mau%20minta%20saran%20aplikasi%20dong!"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="wa-float"
+  aria-label="Chat WhatsApp"
+>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="wa-icon">
+
+</a>
+
+
+<!-- LOADING SCREEN FUTURISTIC -->
+<div id="loader">
+
+  <!-- Logo menggunakan DIV -->
+  <div class="loader-brand">
+    <div class="brand-text">🔱RAI-STORE🔱</div>
+    <div class="brand-line"></div>
+  </div>
+
+  <!-- Animasi energi -->
+  <div class="energy-loader">
+    <div class="energy-ring"></div>
+    <div class="energy-ring ring-two"></div>
+    <div class="energy-core">✴️</div>
+  </div>
+
+  <div class="loader-text">
+    INITIALIZING RAI-STORE
+  </div>
+
+  <!-- Progress loading -->
+  <div class="progress-container">
+    <div class="progress-bar"></div>
+  </div>
+
+  <div class="loader-percent">SABAR LOADING DULU...</div>
+
+</div>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+  <div class="logo">⚡ RAI-APPSTORE</div>
+  <div class="header-label">APP CENTER</div>
+</header>
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="hero">
+
+  <h1>®️RAI-STORE🪽</h1>
+
+  <p>semua aplikasi disini gratis dan aman digunakan,
+    tips supaya berhasil izinkan perangkat menginstal aplikasi tidak dikenal.</p>
+
+  <!-- Tulisan ketikan berjalan -->
+  <div class="typing">
+    <span id="typingText"></span><span class="cursor">|</span>
+  </div>
+
+</section>
+
+<!-- =====================================
+     SEARCH BAR
+===================================== -->
+
+<div class="search-box">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="🔍 Cari aplikasi favorit lu..."
+  >
+</div>
+
+<!-- =====================================
+     FILTER KATEGORI
+===================================== -->
+
+<div class="categories">
+
+  <button class="cat-btn active" data-category="all">
+    Semua
+  </button>
+
+  <button class="cat-btn" data-category="social">
+    Sosial
+  </button>
+
+  <button class="cat-btn" data-category="editing">
+    Editing
+  </button>
+
+  <button class="cat-btn" data-category="music">
+    Musik
+  </button>
+
+  <button class="cat-btn" data-category="game">
+    Game
+  </button>
+
+  <button class="cat-btn" data-category="utility">
+    Utilitas
+  </button>
+
+</div>
+
+<!-- =====================================
+     APLIKASI
+===================================== -->
+
+<h2 class="section-title">✦ HAPUS DULU APK ASLINYA, BARU DOWNLOAD VERSI MODNYA✦</h2>
+
+<div class="app-container" id="appContainer">
+
+  <!-- Kartu aplikasi dibuat otomatis oleh JavaScript -->
+
+</div>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+  <p>© 2026 <span>RAI-APP STORE</span></p>
+  <p style="margin-top:8px;">
+    Designed with passion ⚡
+  </p>
+
+  <
+  <a
+  href="https://wa.me/6283183999130?text=Halo%20RAI GANTENG%2C%20gw%20mau%20minta%20saran%20aplikasi%20dong!"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="wa-footer-btn"
+>
+  <img src="wa-logo.png" alt="">
+  Punya saran aplikasi? Klik disini
+</a>
+
+</footer>
+
+
+<!-- TOMBOL KEMBALI KE ATAS -->
+
+<button class="top-btn" onclick="scrollToTop()">
+  ↑
+</button>
+
+<script>
+
+/* =====================================
+   1. LOADING SCREEN
+===================================== */
+
+
+/* =====================================
+   1. FUTURISTIC LOADING SYSTEM
+===================================== */
+
+window.addEventListener("load", function() {
+
+  const loader = document.getElementById("loader");
+
+  // Durasi loading 2 detik
+  setTimeout(function() {
+
+    loader.style.opacity = "0";
+    loader.style.visibility = "hidden";
+
+    // Hilangkan dari layar setelah transisi
+    setTimeout(function() {
+      loader.style.display = "none";
+    }, 850);
+
+  }, 2000);
+
+});
+
+/* =====================================
+   2. EFEK KETIKAN BERJALAN
+===================================== */
+
+const words = [
+  "hewan hewan apa yang bersaudra?...",
+  "KATAK BERADIK. HAHHAAHAYY",
+  "nasi-nasi apa yang selalu suram?",
+  "NASIB HIDUP LU AOWKWOWK",
+  "bjir cringe🗿"
+  
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+  const currentWord = words[wordIndex];
+
+  const typingElement = document.getElementById("typingText");
+
+  if (!deleting) {
+
+    typingElement.textContent =
+      currentWord.substring(0, charIndex + 1);
+
+    charIndex++;
+
+    if (charIndex === currentWord.length) {
+      deleting = true;
+      setTimeout(typeEffect, 1300);
+      return;
+    }
+
+  } else {
+
+    typingElement.textContent =
+      currentWord.substring(0, charIndex - 1);
+
+    charIndex--;
+
+    if (charIndex === 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+
+  }
+
+  setTimeout(typeEffect, deleting ? 45 : 85);
+}
+
+typeEffect();
+
+
+/* =====================================
+   3. DATA APLIKASI
+===================================== */
+
+// Mau menambahkan aplikasi?
+// Cukup tambahkan data baru di dalam array ini.
+// category: social, editing, music, game, utility
+
+const apps = [
+
+  {
+    name: "capcut pro,✅",
+    icon: "💬",
+    image: "capcut-logo.png",
+    category: "sosia,editing",
+    description: "no ads,unclok all fitur.",
+    url:"https://www.mediafire.com/file/s0623kswa6bam0p/CapCut_v20.4.0_Ultra_Lifetime+-+market.rai-script.my.id.apk/file"
+  },
+
+  {
+    name: "spotify prenium✅",
+    icon: "✈️",
+    image: "spotify-logo.png",
+    category: "social",
+    description: "no ads, unclok all fitur.",
+    url:"https://www.mediafire.com/file/emrhrabx0dik8u9/Spotify+Premium+v9.2.10.3040+rai-script+-+androforever.com.apk/file"
+  },
+
+  {
+    name: "wink vip✅",
+    icon: "📸",
+    image:"wink-logo.png",
+    category: "social",
+    description: "no ads, no limit, vip.",
+    url: "https://www.mediafire.com/file/e9z6astju401isv/Wink+SVIP+_3.20.5+@rai-script.com.apk/file"
+  },
+
+  {
+    name: "freereels pro✅",
+    icon: "🎮",
+    image:"freereels-logo.png",
+    category: "social",
+    description: "no ads,unclok all fitur.",
+    url: "https://www.mediafire.com/file/1x8dse27wed5hdz/FreeReels+Premium+v2.5.70+-+market.rai-script.my.id.apk/file"
+  },
+
+  {
+    name: "melolo pro✅",
+    icon: "✂️",
+    image: "melolo-logo.png",
+    category: "sosial",
+    description: "no ads.",
+    url: "https://www.mediafire.com/file/wf57axpgab2tm9k/Melolo_V5.5.9_559_rai-script.apk/file"
+  },
+
+  {
+    name: "bstation prenium✅",
+    image:"bstation-logo.png",
+    icon: "🎨",
+    category: "sosial",
+    description: "no ads, grab key,unlock all fitur.",
+    url: "https://www.mediafire.com/file/jqk4gxb1lxn351m/BiliBili+-+Bstation_v3.83.1_VlP_Premiumm+(1).apk/file"
+  },
+
+  {
+    name: "moviebox prenium✅",
+    icon: "🖌️",
+    image: "moviebox-logo.png",
+    category: "sosial",
+    description: "cocok buat yang suka nonton film.",
+    url: "https://www.mediafire.com/file/av0z4bnvxnp0lrc/movieBox_v4.0.04.Fixed-rai+scrip_Mod_V1(2).apk/file"
+  },
+
+  {
+    name: "❌youtube prenium❌",
+    icon: "🎬",
+    category: "editing",
+    description: "SEGERA HADIR kalo gak mager.",
+    
+  },
+
+  {
+    name: "❌chat gpt plus❌",
+    icon: "👙",
+    category: "music",
+    description: "SEGERA HADIR kalo gak mager",
+    url: ""
+  },
+
+  {
+    name: "❌SoundCloud❌",
+    icon: "🩲",
+    category: "music",
+    description: "SEGERA HADIR kalo gak mager.",
+    url: ""
+  },
+
+  {
+    name: "❌Minecraft ❌",
+    icon: "🧦",
+    category: "game",
+    description: "SEGERA HADIR kalo gak mager.",
+    url: ""
+  },
+
+  {
+    name: "❌ibis paint❌",
+    icon: "👅",
+    category: "game",
+    description: "SEGERA HADIR kalo gak mager.",
+    url: ""
+  },
+
+
+];
+
+
+/* =====================================
+   4. MENAMPILKAN KARTU APLIKASI
+===================================== */
+
+const container = document.getElementById("appContainer");
+
+function displayApps(data) {
+
+  container.innerHTML = "";
+
+  // Kalau hasil pencarian kosong
+  if (data.length === 0) {
+
+    container.innerHTML = `
+      <div class="empty">
+        <h3>😕 Aplikasi tidak ditemukan</h3>
+        <p>Coba kata kunci lainnya.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  data.forEach(function(app, index) {
+
+    const card = document.createElement("div");
+
+    card.className = "app-card";
+
+    card.style.animationDelay = (index * 0.06) + "s";
+
+    // Isi kartu aplikasi
+    card.innerHTML = `
+
+    <div class="app-icon">
+    ${app.image
+        ? `<img src="${app.image}" alt="${app.name}">`
+        : app.icon}
+</div>
+
+      <h3>${app.name}</h3>
+
+      <p>${app.description}</p>
+
+      <a
+        href="${app.url}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="app-btn"
+      >
+        OPEN APP ↗
+      </a>
+
+    `;
+
+    container.appendChild(card);
+
+  });
+
+}
+
+// Tampilkan seluruh aplikasi pertama kali
+displayApps(apps);
+
+
+/* =====================================
+   5. FITUR PENCARIAN
+===================================== */
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function() {
+
+  const keyword = this.value.toLowerCase();
+
+  const filtered = apps.filter(function(app) {
+
+    return app.name.toLowerCase().includes(keyword);
+
+  });
+
+  displayApps(filtered);
+
+});
+
+
+/* =====================================
+   6. FILTER KATEGORI
+===================================== */
+
+const categoryButtons =
+  document.querySelectorAll(".cat-btn");
+
+categoryButtons.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    // Hilangkan status aktif dari tombol lain
+    categoryButtons.forEach(function(btn) {
+      btn.classList.remove("active");
+    });
+
+    // Aktifkan tombol yang dipilih
+    this.classList.add("active");
+
+    const category = this.dataset.category;
+
+    searchInput.value = "";
+
+    if (category === "all") {
+      displayApps(apps);
+    } else {
+
+      const filtered = apps.filter(function(app) {
+        return app.category === category;
+      });
+
+      displayApps(filtered);
+
+    }
+
+  });
+
+});
+
+
+/* =====================================
+   7. EFEK SENTUH / GOYANG
+===================================== */
+
+// Animasi tambahan saat kartu disentuh di HP.
+// CSS :active juga tetap bekerja sebagai efek utama.
+
+document.addEventListener("touchstart", function(event) {
+
+  const card = event.target.closest(".app-card");
+
+  if (card) {
+    card.style.transition = "transform 0.15s";
+    card.style.transform = "rotate(-2deg) scale(0.96)";
+  }
+
+}, { passive: true });
+
+document.addEventListener("touchend", function() {
+
+  document.querySelectorAll(".app-card").forEach(function(card) {
+
+    card.style.transform = "";
+
+  });
+
+}, { passive: true });
+
+
+/* =====================================
+   8. TOMBOL KEMBALI KE ATAS
+===================================== */
+
+function scrollToTop() {
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
